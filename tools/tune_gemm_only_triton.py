@@ -470,7 +470,7 @@ def perf_main(args):
 
     trans_tag = f"{_to_trans_attr(args.trans_a)}{_to_trans_attr(args.trans_b)}"
     outfile = f"matmul-perf-{args.M}-{args.N}-{args.K}-{trans_tag}-{args.dtype}-{args.space}-{timestamp}.json"
-    # save to seperate database
+    # save to separate database
     DataBase.save({problem_key: perf_records}, Path(args.workspace) / "detail" / outfile)
     # save to merged database
     perf_history = DataBase.merge(perf_history, {problem_key: perf_records})
